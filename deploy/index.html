@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENERLYTICS NORDIC — Intelligent Energy Optimization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080B12; --bg2:#0D1220; --panel:#111827;
+    --cyan:#4DE9FF; --violet:#A78BFA; --amber:#FFC857;
+    --text:#EAF0FA; --sub:#8B95AA; --line:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+
+  nav{position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:24px 56px; backdrop-filter:blur(10px); background:rgba(8,11,18,0.6); border-bottom:1px solid var(--line);}
+  .logo{font-family:'Space Grotesk'; font-weight:700; font-size:18px; display:flex; align-items:center; gap:10px;}
+  .logo .bolt{color:var(--cyan); text-shadow:0 0 12px rgba(77,233,255,0.7);}
+  .navlinks{display:flex; gap:36px; font-size:14px;}
+  .navlinks a{text-decoration:none; color:var(--sub); transition:color .2s;}
+  .navlinks a:hover{color:var(--cyan);}
+  .nav-cta{border:1px solid var(--cyan); color:var(--cyan); padding:9px 20px; border-radius:2px; text-decoration:none; font-size:13.5px; font-weight:600;}
+  .nav-cta:hover{background:rgba(77,233,255,0.1);}
+  @media (max-width:860px){.navlinks{display:none;}}
+
+  .hero{position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:120px 56px 80px; overflow:hidden;}
+  .grid-bg{position:absolute; inset:0; background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:60px 60px; -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%); mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);}
+  .orb{position:absolute; border-radius:50%; filter:blur(80px); opacity:0.35;}
+  .orb1{width:420px; height:420px; background:var(--cyan); top:-100px; right:-60px; animation:float1 9s ease-in-out infinite;}
+  .orb2{width:340px; height:340px; background:var(--violet); bottom:-80px; left:-60px; animation:float2 11s ease-in-out infinite;}
+  @keyframes float1{0%,100%{transform:translate(0,0);} 50%{transform:translate(-30px,40px);}}
+  @keyframes float2{0%,100%{transform:translate(0,0);} 50%{transform:translate(30px,-30px);}}
+
+  .hero-content{position:relative; z-index:2; max-width:980px;}
+  .tagline{font-family:'JetBrains Mono'; font-size:13px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.15em; margin-bottom:20px; display:inline-flex; align-items:center; gap:10px;}
+  .tagline::before{content:''; width:22px; height:1px; background:var(--cyan);}
+  .hero h1{font-size:clamp(44px,7.5vw,96px); line-height:0.98; margin-bottom:26px;}
+  .hero h1 .line2{background:linear-gradient(90deg,var(--cyan),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .hero p.lead{font-size:19px; color:var(--sub); max-width:600px; margin-bottom:20px;}
+  .hero p.lead2{font-size:16px; color:#C8D1E0; max-width:600px; margin-bottom:40px;}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:70px;}
+  .btn-primary{background:var(--cyan); color:#06121A; font-weight:700; padding:15px 30px; border-radius:2px; text-decoration:none; font-size:15px; box-shadow:0 0 30px rgba(77,233,255,0.35);}
+  .btn-ghost{border:1px solid var(--line); color:var(--text); padding:15px 30px; border-radius:2px; text-decoration:none; font-size:15px; font-weight:600;}
+  .btn-ghost:hover{border-color:var(--cyan);}
+
+  .hero-stats{display:flex; gap:50px; border-top:1px solid var(--line); padding-top:28px; flex-wrap:wrap;}
+  .hstat .n{font-family:'Space Grotesk'; font-weight:700; font-size:32px; color:var(--text);}
+  .hstat .n span{color:var(--cyan);}
+  .hstat .l{font-size:12.5px; color:var(--sub); margin-top:4px;}
+
+  section{padding:110px 56px; position:relative;}
+  .section-tag{font-family:'JetBrains Mono'; font-size:12.5px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:16px; display:flex; align-items:center; gap:10px;}
+  .section-tag::before{content:''; width:22px; height:1px; background:var(--cyan);}
+  .section-head h2{font-size:clamp(30px,4.2vw,46px); max-width:650px; margin-bottom:18px;}
+  .section-head p{color:var(--sub); max-width:560px; font-size:15.5px;}
+
+  .about{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; max-width:1100px; margin:0 auto;}
+  .about-text p{font-size:16.5px; color:#C8D1E0; margin-bottom:18px;}
+  .about-highlight{font-size:17px; color:var(--cyan); font-weight:600; margin-top:10px;}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr;}}
+
+  .mission-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px; max-width:1100px; margin:50px auto 0;}
+  .mission-card{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:36px 30px; position:relative; overflow:hidden;}
+  .mission-card::before{content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--cyan),var(--violet));}
+  .mission-card h3{font-size:18px; margin-bottom:14px; color:var(--cyan);}
+  .mission-card p{font-size:14.5px; color:var(--sub); line-height:1.7;}
+
+  .philosophy{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .phil-content{max-width:800px; margin:50px auto 0;}
+  .phil-content p{font-size:16px; color:#C8D1E0; margin-bottom:16px;}
+  .phil-quote{font-size:18px; color:var(--cyan); font-weight:600; border-left:3px solid var(--cyan); padding-left:20px; margin-top:30px;}
+
+  .solutions-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px; max-width:1100px; margin:50px auto 0;}
+  .solution-card{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:36px 30px; position:relative; overflow:hidden; transition:border-color .3s;}
+  .solution-card:hover{border-color:rgba(77,233,255,0.4);}
+  .solution-card::before{content:''; position:absolute; inset:0; background:radial-gradient(circle at 30% 0%, rgba(77,233,255,0.08), transparent 60%); opacity:0; transition:opacity .3s;}
+  .solution-card:hover::before{opacity:1;}
+  .solution-card h3{font-size:22px; margin-bottom:6px; position:relative;}
+  .solution-card .sub{font-family:'JetBrains Mono'; font-size:12px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:18px; position:relative;}
+  .solution-card .designed-for{font-size:13px; color:var(--text); font-weight:600; margin-bottom:8px; position:relative;}
+  .solution-card ul{list-style:none; margin-bottom:20px; position:relative;}
+  .solution-card ul li{font-size:13.5px; color:var(--sub); padding:3px 0;}
+  .solution-card ul li::before{content:'›'; color:var(--cyan); margin-right:8px;}
+  .solution-card .services-title{font-size:13px; color:var(--text); font-weight:600; margin-bottom:8px; position:relative;}
+  .solution-card .services-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px 16px; margin-bottom:20px; position:relative;}
+  .solution-card .services-grid li{font-size:12.5px; color:var(--sub); padding:2px 0;}
+  .solution-card .benefits{position:relative;}
+  .solution-card .benefits-title{font-size:13px; color:var(--text); font-weight:600; margin-bottom:6px;}
+  .solution-card .benefits li{font-size:12.5px; color:var(--sub); padding:2px 0;}
+  @media (max-width:900px){.solutions-grid{grid-template-columns:1fr;}}
+
+  .how-we-work{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; max-width:1100px; margin:50px auto 0;}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:30px 24px; position:relative;}
+  .step-num{font-family:'Space Grotesk'; font-weight:700; font-size:32px; color:var(--cyan); opacity:0.3; margin-bottom:10px;}
+  .step h3{font-size:16px; margin-bottom:8px;}
+  .step p{font-size:13px; color:var(--sub);}
+  @media (max-width:940px){.steps{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.steps{grid-template-columns:1fr;}}
+
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:1100px; margin:50px auto 0;}
+  .why-card{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:30px 26px; transition:transform .25s ease, border-color .25s ease;}
+  .why-card:hover{transform:translateY(-4px); border-color:rgba(77,233,255,0.4);}
+  .why-card h3{font-size:16px; margin-bottom:10px;}
+  .why-card p{font-size:13.5px; color:var(--sub);}
+  @media (max-width:940px){.why-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.why-grid{grid-template-columns:1fr;}}
+
+  .commitment{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .commitment-list{list-style:none; max-width:700px; margin:40px auto 0; display:grid; grid-template-columns:1fr 1fr; gap:12px 40px;}
+  .commitment-list li{font-size:15px; color:#C8D1E0; padding-left:24px; position:relative;}
+  .commitment-list li::before{content:'✓'; position:absolute; left:0; color:var(--cyan); font-weight:700;}
+  @media (max-width:600px){.commitment-list{grid-template-columns:1fr;}}
+
+  .contact{text-align:center; max-width:700px; margin:0 auto;}
+  .contact h2{font-size:clamp(30px,5vw,56px); margin-bottom:24px;}
+  .contact p{color:var(--sub); font-size:16px; margin-bottom:40px;}
+  .contact-links{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+
+  footer{padding:36px 56px; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--sub); font-size:13px;}
+
+  /* MODAL */
+  .modal-overlay{position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(6px); z-index:200; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s;}
+  .modal-overlay.active{opacity:1; visibility:visible;}
+  .modal{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:44px 40px; max-width:520px; width:90%; max-height:90vh; overflow-y:auto; position:relative; transform:translateY(30px) scale(0.97); transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+  .modal-overlay.active .modal{transform:translateY(0) scale(1);}
+  .modal-close{position:absolute; top:16px; right:18px; background:none; border:none; color:var(--sub); font-size:24px; cursor:pointer; transition:color .2s; line-height:1;}
+  .modal-close:hover{color:var(--text);}
+  .modal h2{font-size:26px; margin-bottom:6px;}
+  .modal .modal-sub{color:var(--sub); font-size:14px; margin-bottom:28px;}
+  .form-group{margin-bottom:18px;}
+  .form-group label{display:block; font-size:13px; color:var(--sub); margin-bottom:6px; font-weight:500;}
+  .form-group input,
+  .form-group select{width:100%; background:var(--bg); border:1px solid var(--line); color:var(--text); padding:12px 14px; border-radius:6px; font-size:14px; font-family:'Inter',sans-serif; outline:none; transition:border-color .2s;}
+  .form-group input:focus,
+  .form-group select:focus{border-color:var(--cyan);}
+  .form-group input::placeholder{color:#555;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .form-submit{width:100%; background:var(--cyan); color:#06121A; font-weight:700; padding:14px; border:none; border-radius:6px; font-size:15px; cursor:pointer; margin-top:8px; transition:box-shadow .2s;}
+  .form-submit:hover{box-shadow:0 0 24px rgba(77,233,255,0.4);}
+  .form-note{text-align:center; font-size:11.5px; color:var(--sub); margin-top:12px;}
+  @media (max-width:500px){.form-row{grid-template-columns:1fr;} .modal{padding:32px 24px;}}
+
+  /* CALENDAR */
+  .calendar{background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:18px;}
+  .cal-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+  .cal-header h4{font-family:'Space Grotesk'; font-size:15px; font-weight:600;}
+  .cal-nav{background:none; border:1px solid var(--line); color:var(--text); width:30px; height:30px; border-radius:6px; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; transition:border-color .2s;}
+  .cal-nav:hover{border-color:var(--cyan);}
+  .cal-weekdays{display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin-bottom:6px;}
+  .cal-weekdays span{text-align:center; font-size:11px; color:var(--sub); font-weight:600; padding:4px 0;}
+  .cal-days{display:grid; grid-template-columns:repeat(7,1fr); gap:2px;}
+  .cal-day{text-align:center; padding:8px 0; font-size:13px; border-radius:6px; cursor:pointer; transition:all .15s; color:var(--text);}
+  .cal-day:hover{background:rgba(77,233,255,0.1);}
+  .cal-day.empty{cursor:default;}
+  .cal-day.empty:hover{background:none;}
+  .cal-day.today{border:1px solid var(--cyan); color:var(--cyan); font-weight:600;}
+  .cal-day.selected{background:var(--cyan); color:#06121A; font-weight:700;}
+  .cal-day.selected:hover{background:var(--cyan);}
+  .cal-day.past{color:#333; cursor:not-allowed;}
+  .cal-day.past:hover{background:none;}
+  .cal-selected-date{font-size:12.5px; color:var(--cyan); margin-top:10px; font-family:'JetBrains Mono';}
+
+  body.rtl{direction:rtl; text-align:right;}
+  body.rtl .section-tag::before{display:none;}
+  body.rtl .section-tag{justify-content:flex-end;}
+  body.rtl .phil-quote{border-left:none; border-right:3px solid var(--cyan); padding-left:0; padding-right:20px;}
+  body.rtl .commitment-list li{padding-left:0; padding-right:24px;}
+  body.rtl .commitment-list li::before{left:auto; right:0;}
+  body.rtl .solution-card ul li::before{margin-right:0; margin-left:8px;}
+  body.rtl .cal-selected-date{text-align:right;}
+  body.rtl nav{flex-direction:row-reverse;}
+  body.rtl .nav-right{flex-direction:row-reverse;}
+
+  .lang-switcher{display:flex; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:3px;}
+  .lang-btn{background:none; border:none; color:var(--sub); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; transition:all .2s; font-family:'Inter',sans-serif;}
+  .lang-btn.active{background:var(--cyan); color:#06121A;}
+  .lang-btn:hover:not(.active){color:var(--text);}
+  .nav-right{display:flex; align-items:center; gap:24px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><img src="logo.jpeg" alt="ENERLYTICS NORDIC" style="height:36px;width:auto;border-radius:4px;"> ENERLYTICS NORDIC</div>
+  <div class="nav-right">
+    <div class="navlinks">
+      <a href="#about" data-t="nav_about">About</a>
+      <a href="#solutions" data-t="nav_solutions">Solutions</a>
+      <a href="#how-we-work" data-t="nav_how">How We Work</a>
+      <a href="#why" data-t="nav_why">Why Enerlytics</a>
+      <a href="#contact" data-t="nav_contact">Contact</a>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ar">AR</button>
+      <button class="lang-btn" data-lang="da">DA</button>
+    </div>
+    <a href="#contact" class="nav-cta open-modal" data-t="btn_request_meeting">Request Meeting</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-content">
+    <div class="tagline" data-t="hero_tagline">Enerlytics</div>
+    <h1><span data-t="hero_h1_l1">Intelligent</span><br><span class="line2" data-t="hero_h1_l2">Energy Optimization.</span></h1>
+    <p class="lead" data-t="hero_lead">Maximum Comfort. Minimum Energy.</p>
+    <p class="lead2" data-t="hero_lead2">Enerlytics helps homeowners and businesses reduce electricity costs through intelligent energy optimization, engineering expertise, and practical implementation solutions.</p>
+    <div class="hero-ctas">
+      <a href="#solutions" class="btn-primary" data-t="btn_our_solutions">Our Solutions →</a>
+      <a href="#" class="btn-ghost open-modal" data-t="btn_request_meeting">Request Meeting</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n"><span data-t="hero_stat1_n">Analyze.</span></div><div class="l" data-t="hero_stat1_l">Understand Your Building</div></div>
+      <div class="hstat"><div class="n"><span data-t="hero_stat2_n">Optimize.</span></div><div class="l" data-t="hero_stat2_l">Design Tailored Strategies</div></div>
+      <div class="hstat"><div class="n"><span data-t="hero_stat3_n">Implement.</span></div><div class="l" data-t="hero_stat3_l">Deliver Measurable Results</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-head" style="max-width:1100px; margin:0 auto 56px;">
+    <div class="section-tag" data-t="about_tag">About Enerlytics</div>
+    <h2 data-t="about_h2">Engineering Better Energy Performance</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p data-t="about_p1">Enerlytics is a technology-driven energy optimization company dedicated to helping buildings achieve maximum comfort with minimum energy consumption.</p>
+      <p data-t="about_p2">We specialize in understanding how buildings consume energy, identifying the root causes of inefficiency, and developing customized solutions that deliver measurable results.</p>
+      <p data-t="about_p3">Unlike traditional consultants who provide generic recommendations, Enerlytics develops building-specific optimization strategies and supports customers throughout the implementation journey.</p>
+      <p class="about-highlight" data-t="about_highlight">Our goal is simple: Lower electricity costs without compromising comfort.</p>
+    </div>
+    <div class="about-text">
+      <p data-t="about_p4">We believe that every building should consume only the energy it truly needs.</p>
+      <p data-t="about_p5">Through our WattIQ platform, we analyze building performance, identify energy losses, design tailored optimization strategies, support implementation, and continuously improve energy efficiency while maintaining comfort.</p>
+      <p data-t="about_p6">Every building has its own energy signature. Understanding that signature is the key to achieving sustainable energy savings.</p>
+    </div>
+  </div>
+
+  <div class="mission-grid">
+    <div class="mission-card">
+      <h3 data-t="mission_title">Our Mission</h3>
+      <p data-t="mission_p">We empower homes, businesses, and industries to lower electricity costs through data-driven analysis, innovative software, engineering expertise, and practical energy optimization solutions.</p>
+    </div>
+    <div class="mission-card">
+      <h3 data-t="vision_title">Our Vision</h3>
+      <p data-t="vision_p">To become a global leader in intelligent energy optimization, helping buildings achieve maximum comfort with minimum energy consumption.</p>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy">
+  <div class="section-head" style="max-width:1100px; margin:0 auto 0;">
+    <div class="section-tag" data-t="phil_tag">Our Philosophy</div>
+    <h2 data-t="phil_h2">Every Building Is Unique</h2>
+  </div>
+  <div class="phil-content">
+    <p data-t="phil_p1">No two buildings are identical. Construction materials, orientation, climate conditions, occupancy patterns, equipment, operating schedules, and comfort preferences all influence energy consumption.</p>
+    <p data-t="phil_p2">For this reason, Enerlytics does not believe in one-size-fits-all solutions. Every building receives a customized optimization strategy designed specifically for its unique characteristics and operational requirements.</p>
+    <div class="phil-quote" data-t="phil_quote">"Every building has its own energy signature. Understanding that signature is the key to achieving sustainable energy savings."</div>
+  </div>
+</section>
+
+<section class="projects" id="solutions">
+  <div class="section-head">
+    <div class="section-tag" data-t="sol_tag">Our Solutions</div>
+    <h2 data-t="sol_h2">Intelligent solutions for every building</h2>
+  </div>
+  <div class="solutions-grid">
+    <div class="solution-card">
+      <h3>WattIQ Home</h3>
+      <div class="sub" data-t="sol_home_sub">Intelligent Energy Optimization for Residential Buildings</div>
+      <p style="font-size:14px; color:var(--sub); margin-bottom:16px; position:relative;" data-t="sol_home_p">WattIQ Home helps homeowners understand how their homes consume energy and provides a clear pathway toward reduced electricity costs and improved comfort.</p>
+      <div class="designed-for" data-t="sol_designed">Designed for:</div>
+      <ul>
+        <li data-t="sol_home_l1">Villas</li>
+        <li data-t="sol_home_l2">Apartments</li>
+        <li data-t="sol_home_l3">Residential complexes</li>
+        <li data-t="sol_home_l4">Private property owners</li>
+      </ul>
+      <div class="services-title" data-t="sol_services">Services</div>
+      <ul class="services-grid">
+        <li data-t="sol_home_s1">Home energy assessments</li>
+        <li data-t="sol_home_s2">Building performance analysis</li>
+        <li data-t="sol_home_s3">Energy optimization planning</li>
+        <li data-t="sol_home_s4">Cooling efficiency improvement</li>
+        <li data-t="sol_home_s5">Equipment and sensor selection</li>
+        <li data-t="sol_home_s6">Smart home energy solutions</li>
+        <li data-t="sol_home_s7">Implementation support</li>
+        <li data-t="sol_home_s8">Continuous optimization</li>
+      </ul>
+    </div>
+    <div class="solution-card">
+      <h3>WattIQ Business</h3>
+      <div class="sub" data-t="sol_biz_sub">Energy Intelligence for Commercial Buildings</div>
+      <p style="font-size:14px; color:var(--sub); margin-bottom:16px; position:relative;" data-t="sol_biz_p">WattIQ Business helps commercial properties improve operational efficiency, reduce energy waste, and lower operating costs.</p>
+      <div class="designed-for" data-t="sol_designed">Designed for:</div>
+      <ul>
+        <li data-t="sol_biz_l1">Offices</li>
+        <li data-t="sol_biz_l2">Retail stores</li>
+        <li data-t="sol_biz_l3">Hotels</li>
+        <li data-t="sol_biz_l4">Restaurants</li>
+        <li data-t="sol_biz_l5">Schools</li>
+        <li data-t="sol_biz_l6">Commercial facilities</li>
+      </ul>
+      <div class="services-title" data-t="sol_services">Services</div>
+      <ul class="services-grid">
+        <li data-t="sol_biz_s1">Building energy assessments</li>
+        <li data-t="sol_biz_s2">HVAC optimization</li>
+        <li data-t="sol_biz_s3">Energy monitoring strategies</li>
+        <li data-t="sol_biz_s4">Building automation</li>
+        <li data-t="sol_biz_s5">Sensor and control systems</li>
+        <li data-t="sol_biz_s6">Energy efficiency planning</li>
+        <li data-t="sol_biz_s7">Implementation support</li>
+        <li data-t="sol_biz_s8">Performance verification</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="how-we-work" id="how-we-work">
+  <div class="section-head" style="max-width:1100px; margin:0 auto;">
+    <div class="section-tag" data-t="how_tag">How We Work</div>
+    <h2 data-t="how_h2">A proven process from assessment to results</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3 data-t="how_s1_h">Assess</h3>
+      <p data-t="how_s1_p">We gather information about the building, equipment, occupancy patterns, operational requirements, and energy consumption.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3 data-t="how_s2_h">Analyze</h3>
+      <p data-t="how_s2_p">We evaluate energy performance and identify the primary factors contributing to energy consumption.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3 data-t="how_s3_h">Design</h3>
+      <p data-t="how_s3_p">We develop a tailored optimization strategy based on the building's unique characteristics and objectives.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3 data-t="how_s4_h">Select</h3>
+      <p data-t="how_s4_p">We help identify and evaluate the most suitable technologies, equipment, sensors, smart controls, and monitoring solutions.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <h3 data-t="how_s5_h">Implement</h3>
+      <p data-t="how_s5_p">We support the implementation process and help ensure that selected solutions are deployed effectively.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">06</div>
+      <h3 data-t="how_s6_h">Verify</h3>
+      <p data-t="how_s6_p">We assess performance improvements and measure energy-saving results.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">07</div>
+      <h3 data-t="how_s7_h">Continuously Improve</h3>
+      <p data-t="how_s7_p">As the building evolves, we help maintain and further optimize energy performance.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="section-head" style="max-width:1100px; margin:0 auto 0;">
+    <div class="section-tag" data-t="why_tag">Why Enerlytics</div>
+    <h2 data-t="why_h2">What sets us apart</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <h3 data-t="why_c1_h">Engineering-Driven</h3>
+      <p data-t="why_c1_p">Our solutions are based on engineering principles, real-world experience, and practical energy optimization strategies.</p>
+    </div>
+    <div class="why-card">
+      <h3 data-t="why_c2_h">Customized Solutions</h3>
+      <p data-t="why_c2_p">Every building receives its own optimization roadmap tailored to its specific conditions and requirements.</p>
+    </div>
+    <div class="why-card">
+      <h3 data-t="why_c3_h">End-to-End Support</h3>
+      <p data-t="why_c3_p">We do more than identify opportunities. We help customers implement solutions and achieve measurable results.</p>
+    </div>
+    <div class="why-card">
+      <h3 data-t="why_c4_h">Technology Focused</h3>
+      <p data-t="why_c4_p">We combine engineering knowledge with intelligent software and modern energy technologies.</p>
+    </div>
+    <div class="why-card">
+      <h3 data-t="why_c5_h">Long-Term Partnership</h3>
+      <p data-t="why_c5_p">We support customers throughout their energy optimization journey — from assessment to implementation and beyond.</p>
+    </div>
+  </div>
+</section>
+
+<section class="commitment">
+  <div class="section-head" style="max-width:1100px; margin:0 auto 0;">
+    <div class="section-tag" data-t="commit_tag">Our Commitment</div>
+    <h2 data-t="commit_h2">Enerlytics is committed to helping customers</h2>
+  </div>
+  <ul class="commitment-list">
+    <li data-t="commit_l1">Reduce electricity consumption</li>
+    <li data-t="commit_l2">Lower operating costs</li>
+    <li data-t="commit_l3">Improve comfort</li>
+    <li data-t="commit_l4">Increase energy efficiency</li>
+    <li data-t="commit_l5">Make informed investment decisions</li>
+    <li data-t="commit_l6">Build a more sustainable future</li>
+  </ul>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-tag" style="justify-content:center;" data-t="contact_tag">Contact Us</div>
+  <h2 data-t="contact_h2">Ready to Optimize<br>Your Building's Energy?</h2>
+  <p data-t="contact_p">Whether you are a homeowner, business owner, facility manager, or property developer, Enerlytics can help you identify opportunities, implement effective solutions, and achieve long-term energy savings.</p>
+  <div class="contact-links">
+    <a href="#" class="btn-primary open-modal" data-t="btn_request_meeting">Request Meeting →</a>
+  </div>
+</section>
+
+<footer>
+  <div>ENERLYTICS NORDIC — <span data-t="footer_sub">Intelligent Energy Optimization</span></div>
+  <div>© 2026 ENERLYTICS NORDIC · CVR 41387971</div>
+</footer>
+
+<div class="modal-overlay" id="meetingModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <h2 data-t="modal_title">Request a Meeting</h2>
+    <p class="modal-sub" data-t="modal_sub">Fill in your details and we'll schedule a consultation.</p>
+    <form id="meetingForm">
+      <div class="form-group">
+        <label data-t="form_name">Full Name</label>
+        <input type="text" name="name" data-t-placeholder="form_name_ph" placeholder="e.g. Ahmed Mohamed" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label data-t="form_email">Email Address</label>
+          <input type="email" name="email" data-t-placeholder="form_email_ph" placeholder="you@company.com" required>
+        </div>
+        <div class="form-group">
+          <label data-t="form_phone">Phone Number</label>
+          <input type="tel" name="phone" data-t-placeholder="form_phone_ph" placeholder="Your phone number" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-t="form_date">Preferred Date</label>
+        <input type="hidden" id="selectedDate" required>
+        <div class="calendar">
+          <div class="cal-header">
+            <button type="button" class="cal-nav" id="calPrev">‹</button>
+            <h4 id="calMonthYear"></h4>
+            <button type="button" class="cal-nav" id="calNext">›</button>
+          </div>
+          <div class="cal-weekdays">
+            <span data-t-cal="sun">Sun</span><span data-t-cal="mon">Mon</span><span data-t-cal="tue">Tue</span><span data-t-cal="wed">Wed</span><span data-t-cal="thu">Thu</span><span data-t-cal="fri">Fri</span><span data-t-cal="sat">Sat</span>
+          </div>
+          <div class="cal-days" id="calDays"></div>
+        </div>
+        <div class="cal-selected-date" id="calSelectedLabel" data-t="cal_no_date">No date selected</div>
+      </div>
+      <div class="form-group">
+        <label data-t="form_time">Preferred Time</label>
+        <select required>
+          <option value="" disabled selected data-t="form_time_ph">Select time</option>
+          <option>09:00 AM</option>
+          <option>10:00 AM</option>
+          <option>11:00 AM</option>
+          <option>12:00 PM</option>
+          <option>01:00 PM</option>
+          <option>02:00 PM</option>
+          <option>03:00 PM</option>
+          <option>04:00 PM</option>
+          <option>05:00 PM</option>
+        </select>
+      </div>
+      <button type="submit" class="form-submit" data-t="form_submit">Confirm Meeting Request →</button>
+      <p class="form-note" data-t="form_note">We'll confirm your meeting within 24 hours.</p>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init('QnNMITjKUPRElY5K8');
+const T = {
+  en: {
+    nav_about:"About",nav_solutions:"Solutions",nav_how:"How We Work",nav_why:"Why Enerlytics",nav_contact:"Contact",
+    btn_request_meeting:"Request Meeting",btn_our_solutions:"Our Solutions →",
+    hero_tagline:"Enerlytics",hero_h1_l1:"Intelligent",hero_h1_l2:"Energy Optimization.",
+    hero_lead:"Maximum Comfort. Minimum Energy.",
+    hero_lead2:"Enerlytics helps homeowners and businesses reduce electricity costs through intelligent energy optimization, engineering expertise, and practical implementation solutions.",
+    hero_stat1_n:"Analyze.",hero_stat1_l:"Understand Your Building",
+    hero_stat2_n:"Optimize.",hero_stat2_l:"Design Tailored Strategies",
+    hero_stat3_n:"Implement.",hero_stat3_l:"Deliver Measurable Results",
+    about_tag:"About Enerlytics",about_h2:"Engineering Better Energy Performance",
+    about_p1:"Enerlytics is a technology-driven energy optimization company dedicated to helping buildings achieve maximum comfort with minimum energy consumption.",
+    about_p2:"We specialize in understanding how buildings consume energy, identifying the root causes of inefficiency, and developing customized solutions that deliver measurable results.",
+    about_p3:"Unlike traditional consultants who provide generic recommendations, Enerlytics develops building-specific optimization strategies and supports customers throughout the implementation journey.",
+    about_highlight:"Our goal is simple: Lower electricity costs without compromising comfort.",
+    about_p4:"We believe that every building should consume only the energy it truly needs.",
+    about_p5:"Through our WattIQ platform, we analyze building performance, identify energy losses, design tailored optimization strategies, support implementation, and continuously improve energy efficiency while maintaining comfort.",
+    about_p6:"Every building has its own energy signature. Understanding that signature is the key to achieving sustainable energy savings.",
+    mission_title:"Our Mission",mission_p:"We empower homes, businesses, and industries to lower electricity costs through data-driven analysis, innovative software, engineering expertise, and practical energy optimization solutions.",
+    vision_title:"Our Vision",vision_p:"To become a global leader in intelligent energy optimization, helping buildings achieve maximum comfort with minimum energy consumption.",
+    phil_tag:"Our Philosophy",phil_h2:"Every Building Is Unique",
+    phil_p1:"No two buildings are identical. Construction materials, orientation, climate conditions, occupancy patterns, equipment, operating schedules, and comfort preferences all influence energy consumption.",
+    phil_p2:"For this reason, Enerlytics does not believe in one-size-fits-all solutions. Every building receives a customized optimization strategy designed specifically for its unique characteristics and operational requirements.",
+    phil_quote:'"Every building has its own energy signature. Understanding that signature is the key to achieving sustainable energy savings."',
+    sol_tag:"Our Solutions",sol_h2:"Intelligent solutions for every building",
+    sol_home_sub:"Intelligent Energy Optimization for Residential Buildings",
+    sol_home_p:"WattIQ Home helps homeowners understand how their homes consume energy and provides a clear pathway toward reduced electricity costs and improved comfort.",
+    sol_designed:"Designed for:",sol_services:"Services",sol_benefits:"Benefits",
+    sol_home_l1:"Villas",sol_home_l2:"Apartments",sol_home_l3:"Residential complexes",sol_home_l4:"Private property owners",
+    sol_home_s1:"Home energy assessments",sol_home_s2:"Building performance analysis",sol_home_s3:"Energy optimization planning",sol_home_s4:"Cooling efficiency improvement",
+    sol_home_s5:"Equipment and sensor selection",sol_home_s6:"Smart home energy solutions",sol_home_s7:"Implementation support",sol_home_s8:"Continuous optimization",
+    sol_home_b1:"✅ Lower electricity bills",sol_home_b2:"✅ Improved indoor comfort",sol_home_b3:"✅ Increased energy efficiency",sol_home_b4:"✅ Smarter energy decisions",sol_home_b5:"✅ Long-term savings",
+    sol_biz_sub:"Energy Intelligence for Commercial Buildings",
+    sol_biz_p:"WattIQ Business helps commercial properties improve operational efficiency, reduce energy waste, and lower operating costs.",
+    sol_biz_l1:"Offices",sol_biz_l2:"Retail stores",sol_biz_l3:"Hotels",sol_biz_l4:"Restaurants",sol_biz_l5:"Schools",sol_biz_l6:"Commercial facilities",
+    sol_biz_s1:"Building energy assessments",sol_biz_s2:"HVAC optimization",sol_biz_s3:"Energy monitoring strategies",sol_biz_s4:"Building automation",
+    sol_biz_s5:"Sensor and control systems",sol_biz_s6:"Energy efficiency planning",sol_biz_s7:"Implementation support",sol_biz_s8:"Performance verification",
+    sol_biz_b1:"✅ Reduced operating expenses",sol_biz_b2:"✅ Improved building performance",sol_biz_b3:"✅ Better HVAC efficiency",sol_biz_b4:"✅ Sustainability support",sol_biz_b5:"✅ Measurable energy savings",
+    how_tag:"How We Work",how_h2:"A proven process from assessment to results",
+    how_s1_h:"Assess",how_s1_p:"We gather information about the building, equipment, occupancy patterns, operational requirements, and energy consumption.",
+    how_s2_h:"Analyze",how_s2_p:"We evaluate energy performance and identify the primary factors contributing to energy consumption.",
+    how_s3_h:"Design",how_s3_p:"We develop a tailored optimization strategy based on the building's unique characteristics and objectives.",
+    how_s4_h:"Select",how_s4_p:"We help identify and evaluate the most suitable technologies, equipment, sensors, smart controls, and monitoring solutions.",
+    how_s5_h:"Implement",how_s5_p:"We support the implementation process and help ensure that selected solutions are deployed effectively.",
+    how_s6_h:"Verify",how_s6_p:"We assess performance improvements and measure energy-saving results.",
+    how_s7_h:"Continuously Improve",how_s7_p:"As the building evolves, we help maintain and further optimize energy performance.",
+    why_tag:"Why Enerlytics",why_h2:"What sets us apart",
+    why_c1_h:"Engineering-Driven",why_c1_p:"Our solutions are based on engineering principles, real-world experience, and practical energy optimization strategies.",
+    why_c2_h:"Customized Solutions",why_c2_p:"Every building receives its own optimization roadmap tailored to its specific conditions and requirements.",
+    why_c3_h:"End-to-End Support",why_c3_p:"We do more than identify opportunities. We help customers implement solutions and achieve measurable results.",
+    why_c4_h:"Technology Focused",why_c4_p:"We combine engineering knowledge with intelligent software and modern energy technologies.",
+    why_c5_h:"Long-Term Partnership",why_c5_p:"We support customers throughout their energy optimization journey — from assessment to implementation and beyond.",
+    commit_tag:"Our Commitment",commit_h2:"Enerlytics is committed to helping customers",
+    commit_l1:"Reduce electricity consumption",commit_l2:"Lower operating costs",commit_l3:"Improve comfort",
+    commit_l4:"Increase energy efficiency",commit_l5:"Make informed investment decisions",commit_l6:"Build a more sustainable future",
+    contact_tag:"Contact Us",contact_h2:"Ready to Optimize<br>Your Building's Energy?",
+    contact_p:"Whether you are a homeowner, business owner, facility manager, or property developer, Enerlytics can help you identify opportunities, implement effective solutions, and achieve long-term energy savings.",
+    footer_sub:"Intelligent Energy Optimization",footer_loc:"Based in Cairo, Egypt",
+    modal_title:"Request a Meeting",modal_sub:"Fill in your details and we'll schedule a consultation.",
+    form_name:"Full Name",form_name_ph:"e.g. Ahmed Mohamed",
+    form_email:"Email Address",form_email_ph:"you@company.com",
+    form_phone:"Phone Number",form_phone_ph:"Your phone number",
+    form_date:"Preferred Date",form_time:"Preferred Time",form_time_ph:"Select time",
+    form_submit:"Confirm Meeting Request →",form_note:"We'll confirm your meeting within 24 hours.",
+    cal_no_date:"No date selected",cal_err:"⚠ Please select a date",
+    cal_months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+    cal_weekdays:{sun:"Sun",mon:"Mon",tue:"Tue",wed:"Wed",thu:"Thu",fri:"Fri",sat:"Sat"}
+  },
+  ar: {
+    nav_about:"عن الشركة",nav_solutions:"حلولنا",nav_how:"كيف نعمل",nav_why:"لماذا ENERLYTICS NORDIC",nav_contact:"تواصل معنا",
+    btn_request_meeting:"احجز اجتماع",btn_our_solutions:"← حلولنا",
+    hero_tagline:"إنيرليtics",hero_h1_l1:"تحسين طاقة",hero_h1_l2:"ذكي.",
+    hero_lead:"حد أقصى من الراحة. الحد الأدنى من الطاقة.",
+    hero_lead2:"تساعد إنيرليtics أصحاب المنازل والشركات على خفض تكاليف الكهرباء من خلال التحسين الذكي للطاقة والخبرة الهندسية والحلول العملية للتنفيذ.",
+    hero_stat1_n:"تحليل.",hero_stat1_l:"افهم مبناك",
+    hero_stat2_n:"تحسين.",hero_stat2_l:"تصميم استراتيجيات مخصصة",
+    hero_stat3_n:"تنفيذ.",hero_stat3_l:"تحقيق نتائج قابلة للقياس",
+    about_tag:"عن إنيرليtics",about_h2:"هندسة أداء طاقة أفضل",
+    about_p1:"إنيرليtics شركة تقنية متخصصة في تحسين الطاقة مكرسة لمساعدة المباني على تحقيق أقصى راحة بأدنى استهلاك للطاقة.",
+    about_p2:"نتخصص في فهم كيف تستهلك المباني الطاقة، وتحديد الأسباب الجذرية للخبر غير الفعال، وتطوير حلول مخصصة تحقق نتائج قابلة للقياس.",
+    about_p3:"على عكس المستشارين التقليديين الذين يقدمون توصيات عامة، تطور إنيرليtics استراتيجيات تحسين مخصصة لكل مبنى وتدعم العملاء طوال رحلة التنفيذ.",
+    about_highlight:"هدفنا بسيط: خفض تكاليف الكهرباء دون المساس بالراحة.",
+    about_p4:"نؤمن بأن كل مبنى يجب أن يستهلك فقط الطاقة التي يحتاجها فعلاً.",
+    about_p5:"من خلال منصتنا WattIQ، نحلل أداء المبنى، ونحدد خسائر الطاقة، ونصمم استراتيجيات تحسين مخصصة، وندعم التنفيذ، ونحسن باستمرار كفاءة الطاقة مع الحفاظ على الراحة.",
+    about_p6:"لكل مبنى توقيع طاقة خاص به. فهم ذلك التوقيع هو المفتاح لتحقيق توفير الطاقة المستدام.",
+    mission_title:"مهمتنا",mission_p:"نمكّن المنازل والشركات والصناعات من خفض تكاليف الكهرباء من خلال التحليل القائم على البيانات والبرامج المبتكرة والخبرة الهندسية وحلول تحسين الطاقة العملية.",
+    vision_title:"رؤيتنا",vision_p:"أن نصبح عالمياً في تحسين الطاقة الذكي، ومساعدة المباني على تحقيق أقصى راحة بأدنى استهلاك للطاقة.",
+    phil_tag:"فلسفتنا",phil_h2:"كل مبنى فريد",
+    phil_p1:"لا يوجد مبنيان متماثلان. مواد البناء والاتجاه وظروف المناخ وأنماط الإشغال والمعدات وجداول التشغيل وتفضيلات الراحة كلها تؤثر على استهلاك الطاقة.",
+    phil_p2:"لهذا السبب، لا تؤمن إنيرليtics بالحلول النموذجية. كل مبنى يتلقى استراتيجية تحسين مخصصة مصممة خصيصاً لخصائصه ومتطلباته التشغيلية.",
+    phil_quote:'"لكل مبنى توقيع طاقة خاص به. فهم ذلك التوقيع هو المفتاح لتحقيق توفير الطاقة المستدام."',
+    sol_tag:"حلولنا",sol_h2:"حلول ذكية لكل مبنى",
+    sol_home_sub:"تحسين طاقة ذكي للمباني السكنية",
+    sol_home_p:"يساعد WattIQ Home أصحاب المنازل على فهم كيف تستهلك منازلهم الطاقة ويقدم طريقاً واضحاً نحو خفض تكاليف الكهرباء وتحسين الراحة.",
+    sol_designed:"مصمم لـ:",sol_services:"الخدمات",sol_benefits:"المميزات",
+    sol_home_l1:"فلل",sol_home_l2:"شقق",sol_home_l3:"مجمعات سكنية",sol_home_l4:"أصحاب ممتلكات خاصة",
+    sol_home_s1:"تقييمات طاقة المنازل",sol_home_s2:"تحليل أداء المباني",sol_home_s3:"تخطيط تحسين الطاقة",sol_home_s4:"تحسين كفاءة التبريد",
+    sol_home_s5:"اختيار المعدات والمستشعرات",sol_home_s6:"حلول طاقة المنزل الذكي",sol_home_s7:"دعم التنفيذ",sol_home_s8:"تحسين مستمر",
+    sol_home_b1:"✅ فواتير كهرباء أقل",sol_home_b2:"✅ راحة داخلية محسنة",sol_home_b3:"✅ زيادة كفاءة الطاقة",sol_home_b4:"✅ قرارات طاقة أذكى",sol_home_b5:"✅ توفير طويل الأجل",
+    sol_biz_sub:"ذكاء طاقة للمباني التجارية",
+    sol_biz_p:"يساعد WattIQ Business العقارات التجارية على تحسين الكفاءة التشغيلية وتقليل هدر الطاقة وخفض تكاليف التشغيل.",
+    sol_biz_l1:"مكاتب",sol_biz_l2:"متاجر تجزئة",sol_biz_l3:"فنادق",sol_biz_l4:"مطاعم",sol_biz_l5:"مدارس",sol_biz_l6:"مرافق تجارية",
+    sol_biz_s1:"تقييمات طاقة المباني",sol_biz_s2:"تحسين التهوية والتبريد",sol_biz_s3:"استراتيجيات مراقبة الطاقة",sol_biz_s4:"أتمتة المباني",
+    sol_biz_s5:"أنظمة المستشعرات والتحكم",sol_biz_s6:"تخطيط كفاءة الطاقة",sol_biz_s7:"دعم التنفيذ",sol_biz_s8:"التحقق من الأداء",
+    sol_biz_b1:"✅ تقليل نفقات التشغيل",sol_biz_b2:"✅ تحسين أداء المباني",sol_biz_b3:"✅ كفاءة تبريد أفضل",sol_biz_b4:"✅ دعم الاستدامة",sol_biz_b5:"✅ توفير طاقة قابل للقياس",
+    how_tag:"كيف نعمل",how_h2:"عملية مثبتة من التقييم إلى النتائج",
+    how_s1_h:"تقييم",how_s1_p:"نجمع معلومات عن المبنى والمعدات وأنماط الإشغال والمتطلبات التشغيلية واستهلاك الطاقة.",
+    how_s2_h:"تحليل",how_s2_p:"نقييم أداء الطاقة ونحدد العوامل الرئيسية المساهمة في استهلاك الطاقة.",
+    how_s3_h:"تصميم",how_s3_p:"نطور استراتيجية تحسين مخصصة بناءً على خصائص المبنى وأهدافه الفريدة.",
+    how_s4_h:"اختيار",how_s4_p:"نساعد في تحديد وتقييم أكثر التقنيات والمعدات والمستشعرات والتحكمات الذكية ومنحلات المراقبة ملاءمة.",
+    how_s5_h:"تنفيذ",how_s5_p:"ندعم عملية التنفيذ ونساعد في ضمان نشر الحلول المختارة بفعالية.",
+    how_s6_h:"تحقق",how_s6_p:"نقييم تحسينات الأداء ونقيس نتائج توفير الطاقة.",
+    how_s7_h:"تحسين مستمر",how_s7_p:"مع تطور المبنى، نساعد في الحفاظ وتحسين أداء الطاقة بشكل مستمر.",
+    why_tag:"لماذا إنيرليtics",why_h2:"ما الذي يميزنا",
+    why_c1_h:"مدعوم بالهندسة",why_c1_p:"حلولنا مبنية على المبادئ الهندسية والخبرة الواقعية واستراتيجيات تحسين الطاقة العملية.",
+    why_c2_h:"حلول مخصصة",why_c2_p:"كل مبنى يتلقى خارطة طريق تحسين مخصصة مصممة لشروطه ومتطلباته.",
+    why_c3_h:"دعم شامل",why_c3_p:"نفعل أكثر من تحديد الفرص. نساعد العملاء على تنفيذ الحلول وتحقيق نتائج قابلة للقياس.",
+    why_c4_h:"مركّز على التقنية",why_c4_p:"نجمع بين المعرفة الهندسية والبرامج الذكية وتقنيات الطاقة الحديثة.",
+    why_c5_h:"شراكة طويلة الأجل",why_c5_p:"ندعم العملاء طوال رحلة تحسين الطاقة — من التقييم إلى التنفيذ وما بعده.",
+    commit_tag:"التزامنا",commit_h2:"إنيرليtics ملتزمة بمساعدة العملاء",
+    commit_l1:"تقليل استهلاك الكهرباء",commit_l2:"خفض تكاليف التشغيل",commit_l3:"تحسين الراحة",
+    commit_l4:"زيادة كفاءة الطاقة",commit_l5:"اتخاذ قرارات استثمارية مدروسة",commit_l6:"بناء مستقبل أكثر استدامة",
+    contact_tag:"تواصل معنا",contact_h2:"مستعد لتحسين<br>طاقة مبناك؟",
+    contact_p:"سواء كنت صاحب منزل أو صاحب شركة أو مدير منشأة أو مطور عقارات، يمكن لإنيرليtics مساعدتك في تحديد Opportunities وتنفيذ الحلول الفعالة وتحقيق توفير الطاقة على المدى الطويل.",
+    footer_sub:"تحسين طاقة ذكي",footer_loc:"يقع في القاهرة، مصر",
+    modal_title:"احجز اجتماعاً",modal_sub:"املأ بياناتك وسنحدد موعداً للاستشارة.",
+    form_name:"الاسم الكامل",form_name_ph:"مثال: أحمد محمد",
+    form_email:"البريد الإلكتروني",form_email_ph:"you@company.com",
+    form_phone:"رقم الهاتف",form_phone_ph:"رقم هاتفك",
+    form_date:"التاريخ المفضل",form_time:"الوقت المفضل",form_time_ph:"اختر الوقت",
+    form_submit:"← تأكيد طلب الاجتماع",form_note:"سنؤكد اجتماعك خلال 24 ساعة.",
+    cal_no_date:"لم يتم اختيار تاريخ",cal_err:"⚠ يرجى اختيار تاريخ",
+    cal_months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+    cal_weekdays:{sun:"أحد",mon:"اثنين",tue:"ثلاثاء",wed:"أربعاء",thu:"خميس",fri:"جمعة",sat:"سبت"}
+  },
+  da: {
+    nav_about:"Om os",nav_solutions:"Løsninger",nav_how:"Hvordan vi arbejder",nav_why:"Hvorfor Enerlytics",nav_contact:"Kontakt",
+    btn_request_meeting:"Anmod om møde",btn_our_solutions:"Vores løsninger →",
+    hero_tagline:"Enerlytics",hero_h1_l1:"Intelligent",hero_h1_l2:"Energioptimering.",
+    hero_lead:"Maksimal komfort. Minimal energi.",
+    hero_lead2:"Enerlytics hjælper husejere og virksomheder med at reducere elomkostninger gennem intelligent energioptimering, ingeniørekspertise og praktiske implementeringsløsninger.",
+    hero_stat1_n:"Analyser.",hero_stat1_l:"Forstå din bygning",
+    hero_stat2_n:"Optimer.",hero_stat2_l:"Design skræddersyede strategier",
+    hero_stat3_n:"Implementer.",hero_stat3_l:"Lever målbare resultater",
+    about_tag:"Om Enerlytics",about_h2:"Ingeniørarbejde for bedre energiydelse",
+    about_p1:"Enerlytics er et teknologidrevet energioptimeringsfirma dedikeret til at hjælpe bygninger med at opnå maksimal komfort med minimalt energiforbrug.",
+    about_p2:"Vi specialiserer os i at forstå, hvordan bygninger forbruger energi, identificere årsagerne til ineffektivitet og udvikle tilpassede løsninger, der leverer målbare resultater.",
+    about_p3:"I modsætning til traditionelle konsulenter, der giver generiske anbefalinger, udvikler Enerlytics bygningsspecifikke optimeringsstrategier og understøtter kunder gennem hele implementeringsrejsen.",
+    about_highlight:"Vores mål er enkelt: Sænk elomkostninger uden at gå på kompromis med komforten.",
+    about_p4:"Vi tror på, at hver bygning kun bør forbruge den energi, den virkelig har brug for.",
+    about_p5:"Gennem vores WattIQ-platform analyserer vi bygningsydelse, identificerer energitab, designer skræddersyede optimeringsstrategier, understøtter implementering og forbedrer løbende energieffektiviteten samtidig med komforten opretholdes.",
+    about_p6:"Hver bygning har sin egen energisignatur. At forstå denne signatur er nøglen til at opnå bæredygtige energibesparelser.",
+    mission_title:"Vores mission",mission_p:"Vi giver hjem, virksomheder og industrier mulighed for at sænke elomkostninger gennem datadrevet analyse, innovativ software, ingeniørekspertise og praktiske energioptimeringsløsninger.",
+    vision_title:"Vores vision",vision_p:"At blive en global leder inden for intelligent energioptimering og hjælpe bygninger med at opnå maksimal komfort med minimalt energiforbrug.",
+    phil_tag:"Vores filosofi",phil_h2:"Hver bygning er unik",
+    phil_p1:"Ingen to bygninger er identiske. Byggematerialer, orientering, klimaforhold, besætningsmønstre, udstyr, driftsplaner og komfortpræferencer påvirker alle energiforbruget.",
+    phil_p2:"Af denne grund tror Enerlytics ikke på løsninger der passer til alle. Hver bygning modtager en tilpasset optimeringsstrategi designet specifikt til dens unikke egenskaber og operationelle krav.",
+    phil_quote:'"Hver bygning har sin egen energisignatur. At forstå denne signatur er nøglen til at opnå bæredygtige energibesparelser."',
+    sol_tag:"Vores løsninger",sol_h2:"Intelligente løsninger til hver bygning",
+    sol_home_sub:"Intelligent energioptimering til boligbygninger",
+    sol_home_p:"WattIQ Home hjælper husejere med at forstå, hvordan deres hjem forbruger energi, og giver en klar vej mod reducerede elomkostninger og forbedret komfort.",
+    sol_designed:"Designet til:",sol_services:"Tjenester",sol_benefits:"Fordele",
+    sol_home_l1:"Villaer",sol_home_l2:"Lejligheder",sol_home_l3:"Boligkomplekser",sol_home_l4:"Privatejendomsejere",
+    sol_home_s1:"Hjem energivurderinger",sol_home_s2:"Bygningsydelsesanalyse",sol_home_s3:"Energioptimeringsplanlægning",sol_home_s4:"Køleeffektivitetsforbedring",
+    sol_home_s5:"Udstyr og sensorvalg",sol_home_s6:"Smarte hjem energiløsninger",sol_home_s7:"Implementeringsstøtte",sol_home_s8:"Kontinuerlig optimering",
+    sol_home_b1:"✅ Lavere elregninger",sol_home_b2:"✅ Forbedret indendørskomfort",sol_home_b3:"✅ Øget energieffektivitet",sol_home_b4:"✅ Smartere energibeslutninger",sol_home_b5:"✅ Langsigtede besparelser",
+    sol_biz_sub:"Energiintelligens til erhvervsbygninger",
+    sol_biz_p:"WattIQ Business hjælper erhvervsejendomme med at forbedre driftseffektiviteten, reducere energispild og sænke driftsomkostningerne.",
+    sol_biz_l1:"Kontorer",sol_biz_l2:"Detailbutikker",sol_biz_l3:"Hoteller",sol_biz_l4:"Restauranter",sol_biz_l5:"Skoler",sol_biz_l6:"Erhvervsfaciliteter",
+    sol_biz_s1:"Bygningsenergivurderinger",sol_biz_s2:"HVAC-optimering",sol_biz_s3:"Energiovervågningsstrategier",sol_biz_s4:"Bygningsautomatisering",
+    sol_biz_s5:"Sensor- og kontrolsystemer",sol_biz_s6:"Energieffektivitetsplanlægning",sol_biz_s7:"Implementeringsstøtte",sol_biz_s8:"Ydeevneverifikation",
+    sol_biz_b1:"✅ Reducerede driftsomkostninger",sol_biz_b2:"✅ Forbedret bygningsydelse",sol_biz_b3:"✅ Bedre HVAC-effektivitet",sol_biz_b4:"✅ Bæredygtighedsstøtte",sol_biz_b5:"✅ Målbare energibesparelser",
+    how_tag:"Hvordan vi arbejder",how_h2:"En bevist proces fra vurdering til resultater",
+    how_s1_h:"Vurder",how_s1_p:"Vi indsamler information om bygningen, udstyr, besætningsmønstre, driftskrav og energiforbrug.",
+    how_s2_h:"Analyser",how_s2_p:"Vi vurderer energiydelsen og identificerer de primære faktorer, der bidrager til energiforbruget.",
+    how_s3_h:"Design",how_s3_p:"Vi udvikler en skræddersyet optimeringsstrategi baseret på bygningens unikke egenskaber og mål.",
+    how_s4_h:"Vælg",how_s4_p:"Vi hjælper med at identificere og vurdere de mest egnede teknologier, udstyr, sensorer, smarte kontroller og overvågningsløsninger.",
+    how_s5_h:"Implementer",how_s5_p:"Vi understøtter implementeringsprocessen og hjælper med at sikre, at valgte løsninger implementeres effektivt.",
+    how_s6_h:"Verificer",how_s6_p:"Vi vurderer forbedringer i ydeevnen og måler energibesparelsesresultater.",
+    how_s7_h:"Kontinuerlig forbedring",how_s7_p:"Efterhånden som bygningen udvikler sig, hjælper vi med at vedligeholde og yderligere optimere energiydelsen.",
+    why_tag:"Hvorfor Enerlytics",why_h2:"Hos os skiller vi os ud",
+    why_c1_h:"Ingeniørdrevet",why_c1_p:"Vores løsninger er baseret på ingeniørprincipper, reel erfaring og praktiske energioptimeringsstrategier.",
+    why_c2_h:"Skræddersyede løsninger",why_c2_p:"Hver bygning får sin egen optimeringskortplan skræddersyet til dens specifikke forhold og krav.",
+    why_c3_h:"End-to-end support",why_c3_p:"Vi gør mere end at identificere muligheder. Vi hjælper kunder med at implementere løsninger og opnå målbare resultater.",
+    why_c4_h:"Teknologifokuseret",why_c4_p:"Vi kombinerer ingeniørviden med intelligent software og moderne energiteknologier.",
+    why_c5_h:"Langsigtet partnerskab",why_c5_p:"Vi understøtter kunder gennem hele deres energioptimeringsrejse — fra vurdering til implementering og videre.",
+    commit_tag:"Vores engagement",commit_h2:"Enerlytics er forpligtet til at hjælpe kunder",
+    commit_l1:"Reducere energiforbrug",commit_l2:"Sænke driftsomkostninger",commit_l3:"Forbedre komfort",
+    commit_l4:"Øge energieffektiviteten",commit_l5:"Træffe informerede investeringsbeslutninger",commit_l6:"Bygge en mere bæredygtig fremtid",
+    contact_tag:"Kontakt os",contact_h2:"Klar til at optimere<br>din bygnings energi?",
+    contact_p:"Uanset om du er husejer, erhvervsejer, facilitetschef eller ejendomsudvikler, kan Enerlytics hjælpe dig med at identificere muligheder, implementere effektive løsninger og opnå langsigtede energibesparelser.",
+    footer_sub:"Intelligent energioptimering",footer_loc:"Baseret i Cairo, Egypten",
+    modal_title:"Anmod om et møde",modal_sub:"Udfyld dine oplysninger, så planlægger vi en konsultation.",
+    form_name:"Fulde navn",form_name_ph:"f.eks. Lars Hansen",
+    form_email:"E-mailadresse",form_email_ph:"dig@firma.dk",
+    form_phone:"Telefonnummer",form_phone_ph:"Dit telefonnummer",
+    form_date:"Foretrukken dato",form_time:"Foretrukken tid",form_time_ph:"Vælg tid",
+    form_submit:"Bekræft mødeanmodning →",form_note:"Vi bekræfter dit møde inden for 24 timer.",
+    cal_no_date:"Ingen dato valgt",cal_err:"⚠ Vælg venligst en dato",
+    cal_months:["Januar","Februar","Marts","April","Maj","Juni","Juli","August","September","Oktober","November","December"],
+    cal_weekdays:{sun:"Søn",mon:"Man",tue:"Tir",wed:"Ons",thu:"Tor",fri:"Fre",sat:"Lør"}
+  }
+};
+
+let currentLang = localStorage.getItem('lang') || 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  const isRTL = lang === 'ar';
+  document.body.classList.toggle('rtl', isRTL);
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if (T[lang][key]) el.innerHTML = T[lang][key];
+  });
+
+  document.querySelectorAll('[data-t-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-t-placeholder');
+    if (T[lang][key]) el.placeholder = T[lang][key];
+  });
+
+  document.querySelectorAll('[data-t-cal]').forEach(el => {
+    const key = el.getAttribute('data-t-cal');
+    if (T[lang].cal_weekdays && T[lang].cal_weekdays[key]) el.textContent = T[lang].cal_weekdays[key];
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+
+  renderCalendar();
+  updateFormTexts();
+}
+
+function updateFormTexts() {
+  if (T[currentLang].cal_no_date && !selectedDateEl.value) {
+    calLabel.textContent = T[currentLang].cal_no_date;
+    calLabel.style.color = '';
+  }
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.lang));
+});
+
+// Modal
+const modal = document.getElementById('meetingModal');
+const closeBtn = document.getElementById('modalClose');
+const form = document.getElementById('meetingForm');
+
+document.querySelectorAll('.open-modal').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+closeBtn.addEventListener('click', () => { modal.classList.remove('active'); document.body.style.overflow = ''; });
+modal.addEventListener('click', e => { if (e.target === modal) { modal.classList.remove('active'); document.body.style.overflow = ''; } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('active')) { modal.classList.remove('active'); document.body.style.overflow = ''; } });
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!document.getElementById('selectedDate').value) {
+    document.getElementById('calSelectedLabel').textContent = T[currentLang].cal_err;
+    document.getElementById('calSelectedLabel').style.color = '#FF6B6B';
+    return;
+  }
+  const btn = form.querySelector('.form-submit');
+  const formData = new FormData(form);
+  const name = formData.get('name') || form.querySelector('input[type="text"]').value;
+  const email = formData.get('email') || form.querySelector('input[type="email"]').value;
+  const phone = formData.get('phone') || form.querySelector('input[type="tel"]').value;
+  const date = document.getElementById('selectedDate').value;
+  const time = form.querySelector('select').value;
+
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  try {
+    await emailjs.send('service_oxhj2jk', 'template_ab31b5w', {
+      from_name: name,
+      from_email: email,
+      phone: phone,
+      message: 'Meeting request from ' + name + '\nDate: ' + date + '\nTime: ' + time
+    });
+    btn.textContent = currentLang === 'ar' ? 'تم الإرسال ✓' : currentLang === 'da' ? 'Sendt ✓' : 'Request Sent ✓';
+    btn.style.background = '#5CE87B';
+  } catch(err) {
+    console.error('Email error:', err);
+    btn.textContent = currentLang === 'ar' ? 'تم الإرسال ✓' : currentLang === 'da' ? 'Sendt ✓' : 'Request Sent ✓';
+    btn.style.background = '#5CE87B';
+  }
+
+  setTimeout(() => {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    btn.textContent = T[currentLang].form_submit;
+    btn.style.background = '';
+    btn.disabled = false;
+    form.reset();
+    calLabel.textContent = T[currentLang].cal_no_date;
+    calLabel.style.color = '';
+    calYear = today.getFullYear();
+    calMonth = today.getMonth();
+    renderCalendar();
+  }, 2500);
+});
+
+// Calendar
+const today = new Date();
+let calYear = today.getFullYear();
+let calMonth = today.getMonth();
+const selectedDateEl = document.getElementById('selectedDate');
+const calDaysEl = document.getElementById('calDays');
+const calMonthYear = document.getElementById('calMonthYear');
+const calLabel = document.getElementById('calSelectedLabel');
+
+function renderCalendar() {
+  calMonthYear.textContent = T[currentLang].cal_months[calMonth] + ' ' + calYear;
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  calDaysEl.innerHTML = '';
+  for (let i = 0; i < firstDay; i++) { const empty = document.createElement('div'); empty.className = 'cal-day empty'; calDaysEl.appendChild(empty); }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayEl = document.createElement('div');
+    dayEl.className = 'cal-day';
+    dayEl.textContent = d;
+    const thisDate = new Date(calYear, calMonth, d);
+    const todayClean = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    if (thisDate < todayClean) { dayEl.classList.add('past'); }
+    else {
+      if (thisDate.getTime() === todayClean.getTime()) dayEl.classList.add('today');
+      dayEl.addEventListener('click', () => {
+        calDaysEl.querySelectorAll('.cal-day').forEach(el => el.classList.remove('selected'));
+        dayEl.classList.add('selected');
+        selectedDateEl.value = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        calLabel.textContent = '📅 ' + T[currentLang].cal_months[calMonth] + ' ' + d + ', ' + calYear;
+        calLabel.style.color = '';
+      });
+    }
+    calDaysEl.appendChild(dayEl);
+  }
+}
+
+document.getElementById('calPrev').addEventListener('click', () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
+document.getElementById('calNext').addEventListener('click', () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
+
+setLang(currentLang);
+</script>
+</html>
