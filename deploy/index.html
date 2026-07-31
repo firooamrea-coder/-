@@ -168,17 +168,6 @@
   .cal-day.past:hover{background:none;}
   .cal-selected-date{font-size:12.5px; color:var(--cyan); margin-top:10px; font-family:'JetBrains Mono';}
 
-  body.rtl{direction:rtl; text-align:right;}
-  body.rtl .section-tag::before{display:none;}
-  body.rtl .section-tag{justify-content:flex-end;}
-  body.rtl .phil-quote{border-left:none; border-right:3px solid var(--cyan); padding-left:0; padding-right:20px;}
-  body.rtl .commitment-list li{padding-left:0; padding-right:24px;}
-  body.rtl .commitment-list li::before{left:auto; right:0;}
-  body.rtl .solution-card ul li::before{margin-right:0; margin-left:8px;}
-  body.rtl .cal-selected-date{text-align:right;}
-  body.rtl nav{flex-direction:row-reverse;}
-  body.rtl .nav-right{flex-direction:row-reverse;}
-
   .lang-switcher{display:flex; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:3px;}
   .lang-btn{background:none; border:none; color:var(--sub); font-size:12px; font-weight:600; padding:5px 12px; border-radius:4px; cursor:pointer; transition:all .2s; font-family:'Inter',sans-serif;}
   .lang-btn.active{background:var(--cyan); color:#06121A;}
@@ -200,7 +189,6 @@
     </div>
     <div class="lang-switcher">
       <button class="lang-btn active" data-lang="en">EN</button>
-      <button class="lang-btn" data-lang="ar">AR</button>
       <button class="lang-btn" data-lang="da">DA</button>
     </div>
     <a href="#contact" class="nav-cta open-modal" data-t="btn_request_meeting">Request Meeting</a>
@@ -558,73 +546,6 @@ const T = {
     cal_months:["January","February","March","April","May","June","July","August","September","October","November","December"],
     cal_weekdays:{sun:"Sun",mon:"Mon",tue:"Tue",wed:"Wed",thu:"Thu",fri:"Fri",sat:"Sat"}
   },
-  ar: {
-    nav_about:"عن الشركة",nav_solutions:"حلولنا",nav_how:"كيف نعمل",nav_why:"لماذا ENERLYTICS NORDIC",nav_contact:"تواصل معنا",
-    btn_request_meeting:"احجز اجتماع",btn_our_solutions:"← حلولنا",
-    hero_tagline:"إنيرليtics",hero_h1_l1:"تحسين طاقة",hero_h1_l2:"ذكي.",
-    hero_lead:"حد أقصى من الراحة. الحد الأدنى من الطاقة.",
-    hero_lead2:"تساعد إنيرليtics أصحاب المنازل والشركات على خفض تكاليف الكهرباء من خلال التحسين الذكي للطاقة والخبرة الهندسية والحلول العملية للتنفيذ.",
-    hero_stat1_n:"تحليل.",hero_stat1_l:"افهم مبناك",
-    hero_stat2_n:"تحسين.",hero_stat2_l:"تصميم استراتيجيات مخصصة",
-    hero_stat3_n:"تنفيذ.",hero_stat3_l:"تحقيق نتائج قابلة للقياس",
-    about_tag:"عن إنيرليtics",about_h2:"هندسة أداء طاقة أفضل",
-    about_p1:"إنيرليtics شركة تقنية متخصصة في تحسين الطاقة مكرسة لمساعدة المباني على تحقيق أقصى راحة بأدنى استهلاك للطاقة.",
-    about_p2:"نتخصص في فهم كيف تستهلك المباني الطاقة، وتحديد الأسباب الجذرية للخبر غير الفعال، وتطوير حلول مخصصة تحقق نتائج قابلة للقياس.",
-    about_p3:"على عكس المستشارين التقليديين الذين يقدمون توصيات عامة، تطور إنيرليtics استراتيجيات تحسين مخصصة لكل مبنى وتدعم العملاء طوال رحلة التنفيذ.",
-    about_highlight:"هدفنا بسيط: خفض تكاليف الكهرباء دون المساس بالراحة.",
-    about_p4:"نؤمن بأن كل مبنى يجب أن يستهلك فقط الطاقة التي يحتاجها فعلاً.",
-    about_p5:"من خلال منصتنا WattIQ، نحلل أداء المبنى، ونحدد خسائر الطاقة، ونصمم استراتيجيات تحسين مخصصة، وندعم التنفيذ، ونحسن باستمرار كفاءة الطاقة مع الحفاظ على الراحة.",
-    about_p6:"لكل مبنى توقيع طاقة خاص به. فهم ذلك التوقيع هو المفتاح لتحقيق توفير الطاقة المستدام.",
-    mission_title:"مهمتنا",mission_p:"نمكّن المنازل والشركات والصناعات من خفض تكاليف الكهرباء من خلال التحليل القائم على البيانات والبرامج المبتكرة والخبرة الهندسية وحلول تحسين الطاقة العملية.",
-    vision_title:"رؤيتنا",vision_p:"أن نصبح عالمياً في تحسين الطاقة الذكي، ومساعدة المباني على تحقيق أقصى راحة بأدنى استهلاك للطاقة.",
-    phil_tag:"فلسفتنا",phil_h2:"كل مبنى فريد",
-    phil_p1:"لا يوجد مبنيان متماثلان. مواد البناء والاتجاه وظروف المناخ وأنماط الإشغال والمعدات وجداول التشغيل وتفضيلات الراحة كلها تؤثر على استهلاك الطاقة.",
-    phil_p2:"لهذا السبب، لا تؤمن إنيرليtics بالحلول النموذجية. كل مبنى يتلقى استراتيجية تحسين مخصصة مصممة خصيصاً لخصائصه ومتطلباته التشغيلية.",
-    phil_quote:'"لكل مبنى توقيع طاقة خاص به. فهم ذلك التوقيع هو المفتاح لتحقيق توفير الطاقة المستدام."',
-    sol_tag:"حلولنا",sol_h2:"حلول ذكية لكل مبنى",
-    sol_home_sub:"تحسين طاقة ذكي للمباني السكنية",
-    sol_home_p:"يساعد WattIQ Home أصحاب المنازل على فهم كيف تستهلك منازلهم الطاقة ويقدم طريقاً واضحاً نحو خفض تكاليف الكهرباء وتحسين الراحة.",
-    sol_designed:"مصمم لـ:",sol_services:"الخدمات",sol_benefits:"المميزات",
-    sol_home_l1:"فلل",sol_home_l2:"شقق",sol_home_l3:"مجمعات سكنية",sol_home_l4:"أصحاب ممتلكات خاصة",
-    sol_home_s1:"تقييمات طاقة المنازل",sol_home_s2:"تحليل أداء المباني",sol_home_s3:"تخطيط تحسين الطاقة",sol_home_s4:"تحسين كفاءة التبريد",
-    sol_home_s5:"اختيار المعدات والمستشعرات",sol_home_s6:"حلول طاقة المنزل الذكي",sol_home_s7:"دعم التنفيذ",sol_home_s8:"تحسين مستمر",
-    sol_home_b1:"✅ فواتير كهرباء أقل",sol_home_b2:"✅ راحة داخلية محسنة",sol_home_b3:"✅ زيادة كفاءة الطاقة",sol_home_b4:"✅ قرارات طاقة أذكى",sol_home_b5:"✅ توفير طويل الأجل",
-    sol_biz_sub:"ذكاء طاقة للمباني التجارية",
-    sol_biz_p:"يساعد WattIQ Business العقارات التجارية على تحسين الكفاءة التشغيلية وتقليل هدر الطاقة وخفض تكاليف التشغيل.",
-    sol_biz_l1:"مكاتب",sol_biz_l2:"متاجر تجزئة",sol_biz_l3:"فنادق",sol_biz_l4:"مطاعم",sol_biz_l5:"مدارس",sol_biz_l6:"مرافق تجارية",
-    sol_biz_s1:"تقييمات طاقة المباني",sol_biz_s2:"تحسين التهوية والتبريد",sol_biz_s3:"استراتيجيات مراقبة الطاقة",sol_biz_s4:"أتمتة المباني",
-    sol_biz_s5:"أنظمة المستشعرات والتحكم",sol_biz_s6:"تخطيط كفاءة الطاقة",sol_biz_s7:"دعم التنفيذ",sol_biz_s8:"التحقق من الأداء",
-    sol_biz_b1:"✅ تقليل نفقات التشغيل",sol_biz_b2:"✅ تحسين أداء المباني",sol_biz_b3:"✅ كفاءة تبريد أفضل",sol_biz_b4:"✅ دعم الاستدامة",sol_biz_b5:"✅ توفير طاقة قابل للقياس",
-    how_tag:"كيف نعمل",how_h2:"عملية مثبتة من التقييم إلى النتائج",
-    how_s1_h:"تقييم",how_s1_p:"نجمع معلومات عن المبنى والمعدات وأنماط الإشغال والمتطلبات التشغيلية واستهلاك الطاقة.",
-    how_s2_h:"تحليل",how_s2_p:"نقييم أداء الطاقة ونحدد العوامل الرئيسية المساهمة في استهلاك الطاقة.",
-    how_s3_h:"تصميم",how_s3_p:"نطور استراتيجية تحسين مخصصة بناءً على خصائص المبنى وأهدافه الفريدة.",
-    how_s4_h:"اختيار",how_s4_p:"نساعد في تحديد وتقييم أكثر التقنيات والمعدات والمستشعرات والتحكمات الذكية ومنحلات المراقبة ملاءمة.",
-    how_s5_h:"تنفيذ",how_s5_p:"ندعم عملية التنفيذ ونساعد في ضمان نشر الحلول المختارة بفعالية.",
-    how_s6_h:"تحقق",how_s6_p:"نقييم تحسينات الأداء ونقيس نتائج توفير الطاقة.",
-    how_s7_h:"تحسين مستمر",how_s7_p:"مع تطور المبنى، نساعد في الحفاظ وتحسين أداء الطاقة بشكل مستمر.",
-    why_tag:"لماذا إنيرليtics",why_h2:"ما الذي يميزنا",
-    why_c1_h:"مدعوم بالهندسة",why_c1_p:"حلولنا مبنية على المبادئ الهندسية والخبرة الواقعية واستراتيجيات تحسين الطاقة العملية.",
-    why_c2_h:"حلول مخصصة",why_c2_p:"كل مبنى يتلقى خارطة طريق تحسين مخصصة مصممة لشروطه ومتطلباته.",
-    why_c3_h:"دعم شامل",why_c3_p:"نفعل أكثر من تحديد الفرص. نساعد العملاء على تنفيذ الحلول وتحقيق نتائج قابلة للقياس.",
-    why_c4_h:"مركّز على التقنية",why_c4_p:"نجمع بين المعرفة الهندسية والبرامج الذكية وتقنيات الطاقة الحديثة.",
-    why_c5_h:"شراكة طويلة الأجل",why_c5_p:"ندعم العملاء طوال رحلة تحسين الطاقة — من التقييم إلى التنفيذ وما بعده.",
-    commit_tag:"التزامنا",commit_h2:"إنيرليtics ملتزمة بمساعدة العملاء",
-    commit_l1:"تقليل استهلاك الكهرباء",commit_l2:"خفض تكاليف التشغيل",commit_l3:"تحسين الراحة",
-    commit_l4:"زيادة كفاءة الطاقة",commit_l5:"اتخاذ قرارات استثمارية مدروسة",commit_l6:"بناء مستقبل أكثر استدامة",
-    contact_tag:"تواصل معنا",contact_h2:"مستعد لتحسين<br>طاقة مبناك؟",
-    contact_p:"سواء كنت صاحب منزل أو صاحب شركة أو مدير منشأة أو مطور عقارات، يمكن لإنيرليtics مساعدتك في تحديد Opportunities وتنفيذ الحلول الفعالة وتحقيق توفير الطاقة على المدى الطويل.",
-    footer_sub:"تحسين طاقة ذكي",footer_loc:"يقع في القاهرة، مصر",
-    modal_title:"احجز اجتماعاً",modal_sub:"املأ بياناتك وسنحدد موعداً للاستشارة.",
-    form_name:"الاسم الكامل",form_name_ph:"مثال: أحمد محمد",
-    form_email:"البريد الإلكتروني",form_email_ph:"you@company.com",
-    form_phone:"رقم الهاتف",form_phone_ph:"رقم هاتفك",
-    form_date:"التاريخ المفضل",form_time:"الوقت المفضل",form_time_ph:"اختر الوقت",
-    form_submit:"← تأكيد طلب الاجتماع",form_note:"سنؤكد اجتماعك خلال 24 ساعة.",
-    cal_no_date:"لم يتم اختيار تاريخ",cal_err:"⚠ يرجى اختيار تاريخ",
-    cal_months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
-    cal_weekdays:{sun:"أحد",mon:"اثنين",tue:"ثلاثاء",wed:"أربعاء",thu:"خميس",fri:"جمعة",sat:"سبت"}
-  },
   da: {
     nav_about:"Om os",nav_solutions:"Løsninger",nav_how:"Hvordan vi arbejder",nav_why:"Hvorfor Enerlytics",nav_contact:"Kontakt",
     btn_request_meeting:"Anmod om møde",btn_our_solutions:"Vores løsninger →",
@@ -699,8 +620,6 @@ let currentLang = localStorage.getItem('lang') || 'en';
 function setLang(lang) {
   currentLang = lang;
   localStorage.setItem('lang', lang);
-  const isRTL = lang === 'ar';
-  document.body.classList.toggle('rtl', isRTL);
   document.documentElement.lang = lang;
 
   document.querySelectorAll('[data-t]').forEach(el => {
@@ -779,11 +698,11 @@ form.addEventListener('submit', async e => {
       phone: phone,
       message: 'Meeting request from ' + name + '\nDate: ' + date + '\nTime: ' + time
     });
-    btn.textContent = currentLang === 'ar' ? 'تم الإرسال ✓' : currentLang === 'da' ? 'Sendt ✓' : 'Request Sent ✓';
+    btn.textContent = currentLang === 'da' ? 'Sendt ✓' : 'Request Sent ✓';
     btn.style.background = '#5CE87B';
   } catch(err) {
     console.error('Email error:', err);
-    btn.textContent = currentLang === 'ar' ? 'تم الإرسال ✓' : currentLang === 'da' ? 'Sendt ✓' : 'Request Sent ✓';
+    btn.textContent = currentLang === 'da' ? 'Sendt ✓' : 'Request Sent ✓';
     btn.style.background = '#5CE87B';
   }
 
